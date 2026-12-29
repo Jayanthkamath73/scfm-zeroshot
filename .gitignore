@@ -1,0 +1,9 @@
+/data/
+/models/
+/embeddings/
+/results/
+/logs/
+*.h5ad
+*.pt
+.DS_Store
+.env
