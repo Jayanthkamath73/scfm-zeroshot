@@ -1,0 +1,4 @@
+torch==2.10.*
+scanpy
+scvi-tools
+scib-metrics
