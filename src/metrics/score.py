@@ -22,23 +22,36 @@ def shrink(X):
 
 reference, _, _ = load("hvg")
 
+def cluster(X, cell_type):
+    scores = []
+    for seed in range(5):
+        knn = pynndescent(X, n_neighbors=cfg["knn_k"], random_state=seed)
+        scores.append(sm.nmi_ari_cluster_labels_leiden(knn, cell_type, seed=seed))
+    return pd.DataFrame(scores)
+
+
 rows = []
 for method in methods:
     X, cell_type, batch = load(method)
     knn = pynndescent(X, n_neighbors=cfg["knn_k"], random_state=cfg["seed"])
-    clusters = sm.nmi_ari_cluster_labels_leiden(knn, cell_type, seed=cfg["seed"])
+    knn90 = pynndescent(X, n_neighbors=90, random_state=cfg["seed"])
+    clusters = cluster(X, cell_type)
 
     rows.append({
         "method": method,
-        "NMI": clusters["nmi"],
-        "ARI": clusters["ari"],
+        "NMI": clusters["nmi"].mean(),
+        "NMI std": clusters["nmi"].std(),
+        "ARI": clusters["ari"].mean(),
+        "ARI std": clusters["ari"].std(),
         "ASW": sm.silhouette_label(X, cell_type),
         "ASW-batch": sm.silhouette_batch(X, cell_type, batch),
         "graph conn": sm.graph_connectivity(knn, cell_type),
         "PCR": sm.pcr_comparison(shrink(reference), shrink(X), batch, categorical=True),
+        "BRAS": sm.bras(X, cell_type, batch),
+        "sBEE": sm.sbee(knn90, X, batch, cell_type),
     })
     print(method, "done")
 
 table = pd.DataFrame(rows).set_index("method").round(3)
-print(table)
+print(table.T)
 table.to_csv(folder + "/results/scores__" + dataset + ".csv")
