@@ -1,0 +1,6 @@
+torch==2.3.1
+torchtext==0.18.0
+scgpt==0.2.4
+numpy<2
+pyarrow<19
+ipython<9
