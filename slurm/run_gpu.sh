@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x-%j.out
 
 module load Miniforge3
-conda activate $BIGWORK/envs/scfm-base
+conda activate $BIGWORK/envs/${2:-scfm-base}
 
 cd ~/scfm-zeroshot
 python $1
