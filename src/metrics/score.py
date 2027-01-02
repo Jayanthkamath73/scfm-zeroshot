@@ -9,7 +9,7 @@ from sklearn.decomposition import PCA
 folder = os.environ["BIGWORK"] + "/scfm"
 cfg = yaml.safe_load(open("configs/preprocessing.yaml"))
 dataset = "pbmc12k_filtered"
-methods = ["hvg", "scvi"]
+methods = ["hvg", "scvi","scgpt"]
 
 
 def load(method):
