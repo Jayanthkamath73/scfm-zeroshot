@@ -4,3 +4,4 @@ scgpt==0.2.4
 numpy<2
 pyarrow<19
 ipython<9
+pynndescent<0.7
